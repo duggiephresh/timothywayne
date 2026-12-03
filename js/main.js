@@ -80,11 +80,16 @@
   }
 })();
 
-// Release-day flip: on/after Aug 28, 2026 (local time), pre-save copy becomes listen copy
+// Release flip: once a release is out, pre-save copy becomes listen copy (checked on page load).
+// Each [data-post] element can set data-release to an exact time with UTC offset, e.g. 2026-12-03T23:00:00-06:00 (11pm CT).
+// Default is Aug 28, 2026 local time (Jack'd Up Truck).
 (function () {
-  if (new Date() >= new Date(2026, 7, 28)) {
-    document.querySelectorAll('[data-post]').forEach(function (el) {
+  var now = new Date();
+  document.querySelectorAll('[data-post]').forEach(function (el) {
+    var release = el.getAttribute('data-release');
+    var releaseDate = release ? new Date(release) : new Date(2026, 7, 28);
+    if (now >= releaseDate) {
       el.textContent = el.getAttribute('data-post');
-    });
-  }
+    }
+  });
 })();
